@@ -109,6 +109,18 @@ export default function ChatInterface() {
               </div>
             );
           })}
+
+          {/* Show "Checking…" bubble while the tool/model is working */}
+          {(status === 'submitted' || status === 'streaming') && (
+            <div className="flex gap-2.5 justify-start">
+              <div className="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center shrink-0 text-xs">
+                <Bot className="w-4 h-4" />
+              </div>
+              <div className="max-w-[75%] p-3 rounded-2xl text-sm bg-zinc-100 dark:bg-zinc-800 text-zinc-400 dark:text-zinc-500 rounded-bl-none italic">
+                Replying…
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Input Bar */}
